@@ -128,7 +128,7 @@ claude() {
 }
 
 opencode() {
-  nono run --profile nolabs-ai/opencode --allow-cwd --suppress-save-prompt / --env-credential 'op://Private/requesty_api_key/Anmeldedaten=REQUESTY_API_KEY' -- opencode --standalone "$@"
+  nono run --profile nolabs-ai/opencode --allow-cwd --suppress-save-prompt "$HOME" --env-credential 'op://Private/requesty_api_key/Anmeldedaten=REQUESTY_API_KEY' -- opencode --standalone "$@"
 }
 
 pi() {
