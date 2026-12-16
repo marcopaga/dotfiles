@@ -132,6 +132,28 @@ nono pull nolabs-ai/claude
 nono pull nolabs-ai/pi
 ```
 
+### splash pi
+
+[splash](https://github.com/incoai/splash) serves local models as an
+OpenAI-compatible API. The server runs unsandboxed; the pi client runs inside
+nono. Start the server in one terminal:
+
+```sh
+splash serve --model mlx-community/Qwen4-35B-A3B-8bit --max-context 128000 --kv-format bf16 --language-only
+```
+
+Then run the client in the sandbox from the project directory:
+
+```sh
+nono run --profile nolabs-ai/pi --allow-cwd -- splash pi
+```
+
+`splash pi` probes the server on `127.0.0.1:8000`, writes the provider entry
+to `~/.pi/agent/models.json`, and execs pi. The `nolabs-ai/pi` profile grants
+`~/.pi` read-write and the current directory read-write, so all of that works
+inside the sandbox. If the server runs with `--api-key`, export
+`SPLASH_API_KEY` before the `nono run` command.
+
 ## Shell tools
 
 ### starship
